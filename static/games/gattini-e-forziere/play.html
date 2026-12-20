@@ -50,7 +50,7 @@
   #rollBtn:hover:not(:disabled) { filter: brightness(1.07); }
   #rollBtn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #c9531a; }
   #rollBtn:disabled { filter: grayscale(.65) brightness(.95); opacity: .85; cursor: default; }
-  .roundBtn { position: absolute; top: 644px; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fff; background: rgba(255,251,242,.95);
+  .roundBtn { position: absolute; top: 644px; width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fff; background: rgba(255,251,242,.95); z-index: 40;
     color: #4a3222; font-family: inherit; font-size: 21px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.2); line-height: 1; }
   .roundBtn:hover { filter: brightness(1.04); }
   #helpBtn { left: 22px; }
@@ -104,12 +104,36 @@
   .btn.orange { background: linear-gradient(#ffb047, #ff7a2a); box-shadow: 0 6px 0 #c9531a; }
   .btn.blue { background: linear-gradient(#7cc3ff, #3d8ee8); box-shadow: 0 6px 0 #2a6bb5; }
 
-  #winScreen .winCard { width: 560px; background: #fffaf0; border-radius: 32px; border: 5px solid #ffd84d; padding: 20px 30px 26px;
-    display: flex; flex-direction: column; align-items: center; box-shadow: 0 14px 0 rgba(0,0,0,.22); text-align: center; }
-  #winScreen img { width: 180px; height: 180px; object-fit: contain; margin-top: -8px; }
-  #winScreen h2 { margin: 2px 0 4px; font-size: 40px; color: #4a3222; line-height: 1.1; }
-  #winScreen p { margin: 0 0 14px; font-size: 21px; font-weight: 700; color: #8a6548; }
+  #winScreen .winCard { position: relative; width: 640px; background: #fffaf0; border-radius: 34px; border: 5px solid #ffd84d; padding: 24px 34px 20px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    box-shadow: 0 16px 0 rgba(0,0,0,.22), 0 0 0 12px rgba(255,216,77,.18); animation: winPop .55s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes winPop { 0% { transform: scale(.72) translateY(34px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+  #winScreen .crown { position: absolute; top: -40px; left: 50%; margin-left: -32px; width: 64px; font-size: 56px; line-height: 1;
+    filter: drop-shadow(0 6px 0 rgba(0,0,0,.18)); animation: crownBob 1.4s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes crownBob { 0%, 100% { transform: translateY(0) rotate(-7deg); } 50% { transform: translateY(-7px) rotate(7deg); } }
+  #winScreen .winImgWrap { width: 132px; height: 132px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff8dd, #ffe08a);
+    border: 5px solid #ffc93c; box-shadow: 0 6px 0 rgba(0,0,0,.12), 0 0 0 8px rgba(255,216,77,.25);
+    display: flex; align-items: center; justify-content: center; }
+  #winScreen .winImgWrap img { width: 114px; height: 114px; object-fit: contain; display: block; }
+  #winScreen .ribbon { margin-top: 10px; background: linear-gradient(#ffb047, #ff7a2a); color: #fff; font-size: 14px; font-weight: 900; letter-spacing: 2.5px;
+    padding: 4px 22px 4px 24px; border-radius: 12px; border: 3px solid #fff; box-shadow: 0 4px 0 #c9531a; text-shadow: 0 1px 0 rgba(0,0,0,.2); }
+  #winScreen h2 { margin: 6px 0 2px; font-size: 33px; color: #4a3222; line-height: 1.08; }
+  #winScreen .winSub { margin: 0 0 10px; font-size: 17px; font-weight: 700; color: #a07b5e; }
+  #winScreen .gapBox { width: 100%; background: #fff3d9; border: 3px solid #ffd98a; border-radius: 22px; padding: 8px 18px 10px; margin-bottom: 10px; }
+  #winScreen .gapBig { font-size: 26px; font-weight: 900; color: #c9531a; line-height: 1.12; }
+  #winScreen .gapSub { font-size: 17px; font-weight: 700; color: #8a6548; margin-top: 2px; }
+  #winScreen .bars { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  #winScreen .barRow { display: flex; align-items: center; gap: 10px; }
+  #winScreen .barRow img { width: 34px; height: 34px; object-fit: contain; flex: none; background: #fff; border-radius: 50%; border: 2px solid #f0d9b0; }
+  #winScreen .barRow .bname { width: 84px; text-align: left; font-size: 17px; font-weight: 900; color: #4a3222; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #winScreen .track { flex: 1; height: 20px; border-radius: 10px; background: #f3e2c4; overflow: hidden; border: 2px solid #e6cfa6; }
+  #winScreen .fill { height: 100%; width: 0%; border-radius: 9px; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+  #winScreen .fill.win { background: linear-gradient(90deg, #ffc93c, #ff9a2e); }
+  #winScreen .fill.lose { background: linear-gradient(90deg, #9cc9f5, #6ba8e8); }
+  #winScreen .bval { width: 84px; text-align: right; font-size: 16px; font-weight: 900; color: #6b4a2e; white-space: nowrap; }
+  #winScreen .winStats { font-size: 15px; font-weight: 700; color: #8a6548; margin: -2px 0 10px; }
   #winScreen .winBtns { display: flex; gap: 14px; }
+  #winScreen .winBtns .btn { padding: 10px 30px; font-size: 22px; }
 </style>
 </head>
 <body>
@@ -162,9 +186,10 @@
         <ul>
           <li><b>1.</b> A turno tira il dado: il numero ti dice di quanti gradini avanzi lungo il sentiero.</li>
           <li><b>2.</b> Lungo la strada raccogli i bonus: l'<b>estintore</b>, la <b>paletta</b> e la <b>chiave</b> d'oro. Li prendi anche solo passandoci sopra.</li>
-          <li><b>3.</b> Se ti fermi su un <b>incendio</b> ti serve l'estintore; se ti fermi sui <b>maiali</b> ti serve la paletta. Senza, torni alla partenza e perdi tutto!</li>
-          <li><b>4.</b> Chi arriva al forziere con la <b>chiave</b> lo apre e vince. Senza chiave il forziere resta chiuso e torni a prenderla.</li>
-          <li><b>5.</b> I bonus consumati ricompaiono dopo qualche turno, così nessuno resta a mani vuote.</li>
+          <li><b>3.</b> Con l'<b>estintore</b> spegni gli incendi, con la <b>paletta</b> scacci i maiali: succede appena arrivi sulla casella o ci passi sopra, e il bonus si consuma.</li>
+          <li><b>4.</b> Senza il bonus giusto: se <b>ci passi sopra</b>, l'ostacolo ti respinge indietro fino alla casella del bonus, che raccogli; se <b>ci atterri sopra</b>, ricominci da zero e perdi tutto!</li>
+          <li><b>5.</b> Chi arriva al forziere con la <b>chiave</b> lo apre e vince. Senza chiave il forziere resta chiuso e torni a prenderla.</li>
+          <li><b>6.</b> I bonus consumati ricompaiono dopo qualche turno, così nessuno resta a mani vuote.</li>
         </ul>
         <div class="closeRow"><button class="btn orange" id="rulesClose">Ho capito!</button></div>
       </div>
@@ -172,9 +197,17 @@
 
     <div id="winScreen" class="overlay hidden">
       <div class="winCard">
-        <img id="winImg" alt="">
+        <div class="crown">&#128081;</div>
+        <div class="winImgWrap"><img id="winImg" alt=""></div>
+        <div class="ribbon">VINCITORE</div>
         <h2 id="winTitle"></h2>
-        <p id="winText"></p>
+        <p class="winSub" id="winText"></p>
+        <div class="gapBox">
+          <div class="gapBig" id="gapBig"></div>
+          <div class="gapSub" id="gapSub"></div>
+          <div class="bars" id="bars"></div>
+        </div>
+        <div class="winStats" id="winStats"></div>
         <div class="winBtns">
           <button class="btn green" id="againBtn">Gioca ancora</button>
           <button class="btn blue" id="changeBtn">Cambia gattini</button>
@@ -197,6 +230,9 @@ const ROW_Y = [512, 390, 268, 146], X0 = 80, SX = 116;
 const CHEST_X = 1114, CHEST_Y = 144, CHEST_SPOT = { x: 1026, y: 140 };
 const DIE_X = 474, DIE_Y = 640;
 const TILE_KINDS = { 3: 'ext', 7: 'fire', 11: 'shovel', 15: 'pigs', 19: 'ext', 23: 'fire', 27: 'shovel', 31: 'pigs', 33: 'key' };
+// dove rimbalza chi attraversa un ostacolo senza il bonus: la casella del bonus che lo neutralizza
+const FIRE_BONUS = { 7: 3, 23: 19 };
+const PIG_BONUS = { 15: 11, 31: 26 };
 const TAU = Math.PI * 2;
 const $ = id => document.getElementById(id);
 
@@ -205,6 +241,19 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const easeOutBack = k => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
 const easeInOut = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 const wait = ms => new Promise(r => setTimeout(r, ms));
+/* Dado equo: crypto.getRandomValues + rejection sampling (nessun bias di modulo) */
+const rngBuf = new Uint32Array(1);
+function randInt(n) {
+  const c = window.crypto || window.msCrypto;
+  if (c && c.getRandomValues) {
+    const limit = Math.floor(0x100000000 / n) * n;
+    let v;
+    do { c.getRandomValues(rngBuf); v = rngBuf[0]; } while (v >= limit);
+    return v % n;
+  }
+  return Math.floor(Math.random() * n);
+}
+function rollDie() { return 1 + randInt(6); }
 function tween(dur, ease, fn) {
   return new Promise(res => {
     const t0 = performance.now();
@@ -811,8 +860,66 @@ const sfx = (function () {
     const g = a.createGain(); g.gain.value = vol || 0.06;
     src.connect(f); f.connect(g); g.connect(a.destination); src.start(t0);
   }
+  /* ---------- applauso di sottofondo ---------- */
+  let applause = null;
+  function makeNoiseBuf(a, dur, decay) {
+    const len = Math.max(1, Math.floor(a.sampleRate * dur));
+    const buf = a.createBuffer(1, len, a.sampleRate); const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay || 1);
+    return buf;
+  }
+  function stopApplause() {
+    if (!applause) return;
+    const ap = applause; applause = null;
+    try {
+      clearInterval(ap.timer);
+      const t = ap.ctx.currentTime;
+      ap.gain.gain.cancelScheduledValues(t);
+      ap.gain.gain.setValueAtTime(Math.max(0.0001, ap.gain.gain.value), t);
+      ap.gain.gain.linearRampToValueAtTime(0.0001, t + 0.35);
+      setTimeout(function () { try { ap.bed.stop(); } catch (e) {} try { ap.gain.disconnect(); } catch (e) {} }, 550);
+    } catch (e) {}
+  }
+  function startApplause() {
+    if (muted) return; const a = ctx(); if (!a) return;
+    if (applause) return;
+    const master = a.createGain();
+    master.gain.setValueAtTime(0.0001, a.currentTime);
+    master.gain.linearRampToValueAtTime(0.8, a.currentTime + 0.5);
+    master.connect(a.destination);
+    // brusio di fondo (pioggia di applausi lontana)
+    const bed = a.createBufferSource(); bed.buffer = makeNoiseBuf(a, 2.0, 0.3); bed.loop = true;
+    const bedF = a.createBiquadFilter(); bedF.type = 'bandpass'; bedF.frequency.value = 950; bedF.Q.value = 0.5;
+    const bedG = a.createGain(); bedG.gain.value = 0.05;
+    bed.connect(bedF); bedF.connect(bedG); bedG.connect(master); bed.start();
+    // buffer di battimani riutilizzati
+    const claps = [makeNoiseBuf(a, 0.05, 2.2), makeNoiseBuf(a, 0.06, 2.0), makeNoiseBuf(a, 0.045, 2.4), makeNoiseBuf(a, 0.07, 1.8)];
+    const ap = { ctx: a, gain: master, bed: bed, timer: null };
+    applause = ap;
+    function scheduleClaps() {
+      if (applause !== ap) return;
+      const n = 2 + Math.floor(Math.random() * 4);
+      for (let i = 0; i < n; i++) {
+        const t0 = a.currentTime + Math.random() * 0.11;
+        const src = a.createBufferSource(); src.buffer = claps[Math.floor(Math.random() * claps.length)];
+        const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900 + Math.random() * 1700; f.Q.value = 1.1;
+        const g = a.createGain();
+        const v = 0.05 + Math.random() * 0.12;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(v, t0 + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05 + Math.random() * 0.05);
+        src.connect(f); f.connect(g); g.connect(master);
+        src.start(t0); src.stop(t0 + 0.16);
+      }
+    }
+    ap.timer = setInterval(scheduleClaps, 85);
+    scheduleClaps();
+  }
   return {
-    toggle: function () { muted = !muted; return muted; },
+    toggle: function () { muted = !muted; if (muted) stopApplause(); return muted; },
+    applause: startApplause,
+    stopApplause: stopApplause,
+    isApplauseOn: function () { return !!applause; },
     click: function () { tone(660, 0.07, 'triangle', 0.06); },
     hop: function () { tone(400 + Math.random() * 80, 0.09, 'sine', 0.07, 0, 190); },
     roll: function () { for (let i = 0; i < 5; i++) noise(0.045, 0.05, i * 0.13, 1100); },
@@ -849,6 +956,7 @@ let players = [], items = [], itemAt = {}, fires = {}, pigs = {};
 let parts = [], sparkT = 0, chestOpenT = 0, flashT = 0;
 let die = { value: 1, rolling: false, rot: 0, scale: 1, shakeX: 0, shakeY: 0 };
 let forcedDie = null;
+let rollHistory = [];
 let lastT = 0;
 const msgQ = []; let msgBusy = false;
 
@@ -1032,12 +1140,14 @@ function refreshCards() {
 }
 
 function startGame() {
+  sfx.stopApplause();
   makeBoard();
   players = [0, 1].map(function (i) {
-    const p = { cat: CATS[picks[i]], idx: i, pos: 0, hasExt: false, hasShovel: false, hasKey: false, tx: 0, ty: 0, hop: 0 };
+    const p = { cat: CATS[picks[i]], idx: i, pos: 0, hasExt: false, hasShovel: false, hasKey: false, tx: 0, ty: 0, hop: 0, lastRoll: 0,
+      stats: { fires: 0, pigs: 0, falls: 0, pickups: 0 } };
     const s = spot(0); p.tx = s.x; p.ty = s.y; return p;
   });
-  current = 0; turns = 0; over = false; mode = 'idle';
+  current = 0; turns = 0; over = false; mode = 'idle'; rollHistory = [];
   die = { value: 1, rolling: false, rot: 0, scale: 1, shakeX: 0, shakeY: 0 };
   $('startScreen').classList.add('hidden');
   $('winScreen').classList.add('hidden');
@@ -1055,7 +1165,7 @@ async function rollDice(final) {
     function step(t) {
       const k = Math.min(1, (t - t0) / dur);
       if (k < 1) {
-        die.value = 1 + Math.floor(Math.random() * 6);
+        die.value = rollDie();
         die.rot = Math.sin(k * Math.PI * 5) * (1 - k) * 0.95;
         die.scale = 1 + Math.sin(k * Math.PI) * 0.22 * (1 - k * 0.5);
         die.shakeX = Math.sin(k * 46) * (1 - k) * 7;
@@ -1082,11 +1192,12 @@ async function hopTo(p, ax, ay, bx, by, dur, arcH) {
 }
 
 function collectAt(p, idx) {
-  const it = itemAt[idx]; if (!it || !it.available) return;
-  if (it.kind === 'ext') { if (p.hasExt) return; p.hasExt = true; }
-  else if (it.kind === 'shovel') { if (p.hasShovel) return; p.hasShovel = true; }
-  else if (it.kind === 'key') { if (p.hasKey) return; p.hasKey = true; }
+  const it = itemAt[idx]; if (!it || !it.available) return false;
+  if (it.kind === 'ext') { if (p.hasExt) return false; p.hasExt = true; }
+  else if (it.kind === 'shovel') { if (p.hasShovel) return false; p.hasShovel = true; }
+  else if (it.kind === 'key') { if (p.hasKey) return false; p.hasKey = true; }
   it.available = false; it.pop = 0;
+  p.stats.pickups++;
   if (it.kind !== 'key') it.respawnAt = turns + 6;
   const s = tilePos(idx);
   sparkleBurst(s.x, s.y - 58, itemColor(it.kind), 16);
@@ -1094,9 +1205,11 @@ function collectAt(p, idx) {
   showMsg(p.cat.name + ' prende ' + ITEM_META[it.kind].label + '!', 1000, false, true);
   updateHUD();
   popSlot(p, it.kind);
+  return true;
 }
 
 async function resetPlayer(p) {
+  p.stats.falls++;
   if (p.hasKey) {
     p.hasKey = false;
     const k = itemAt[KEY_TILE];
@@ -1144,6 +1257,7 @@ function endTurn() {
   }
   for (const p of players) { if (!p.hop) { const s = spot(p.pos); p.tx = s.x; p.ty = s.y; } }
   current = 1 - current; mode = 'idle';
+  die.value = players[current].lastRoll || 1;
   updateHUD();
   if (!msgBusy && !msgQ.length) showMsg('Tocca a ' + players[current].cat.name + '!', 900);
 }
@@ -1155,37 +1269,115 @@ async function winGame(p) {
   await hopTo(p, p.tx, p.ty, c.x, c.y, 420, 70);
   await tween(520, easeInOut, function (k) { chestOpenT = k; });
   sfx.win();
+  sfx.applause();
   confetti();
   const gx = CHEST_X, gy = CHEST_Y - 24;
   sparkleBurst(gx, gy, [1, 0.85, 0.3], 26);
   spawnP({ x: gx, y: gy, life: 0.6, s0: 80, s1: 320, a0: 0.9, a1: 0, tex: 'soft', col: [1, 0.86, 0.35], add: true });
   showMsg(p.cat.name + ' apre il forziere!', 2200, true, true);
   await wait(1500);
+  showWin(p);
+}
+
+function showWin(p) {
+  const loser = players[1 - p.idx];
+  const gap = CHEST_POS - loser.pos;
+  const steps = function (n) { return n === 1 ? '1 passo' : n + ' passi'; };
   $('winImg').src = p.cat.img;
   $('winTitle').textContent = p.cat.name + ' ha aperto il forziere!';
-  $('winText').textContent = 'Campione del sentiero: ' + p.cat.name + ' (' + (p.idx === 0 ? 'Giocatore 1' : 'Giocatore 2') + ')';
+  $('winText').textContent = (p.idx === 0 ? 'Giocatore 1' : 'Giocatore 2') + ' · ' + p.cat.desc;
+  $('gapBig').textContent = gap === 1 ? 'Ha vinto per un soffio: 1 casella di vantaggio!' : 'Ha vinto con ' + gap + ' caselle di vantaggio!';
+  $('gapSub').textContent = loser.cat.name + ' si è fermato alla casella ' + loser.pos + ', a ' + steps(gap) + ' dal forziere.';
+  const bars = $('bars'); bars.innerHTML = '';
+  [p, loser].forEach(function (pl) {
+    const row = document.createElement('div'); row.className = 'barRow';
+    row.innerHTML = '<img src="' + pl.cat.img + '" alt=""><div class="bname">' + pl.cat.name + '</div>' +
+      '<div class="track"><div class="fill ' + (pl === p ? 'win' : 'lose') + '"></div></div>' +
+      '<div class="bval">' + pl.pos + ' / ' + CHEST_POS + '</div>';
+    bars.appendChild(row);
+  });
+  const st = p.stats;
+  $('winStats').textContent = p.cat.name + ': ' + st.fires + (st.fires === 1 ? ' incendio spento' : ' incendi spenti') + ', ' +
+    st.pigs + (st.pigs === 1 ? ' branco di maiali scacciato' : ' branchi di maiali scacciati') + ', ' +
+    (st.falls === 0 ? 'nessuna caduta' : st.falls === 1 ? '1 caduta' : st.falls + ' cadute') + '.';
   $('winScreen').classList.remove('hidden');
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      const fills = bars.querySelectorAll('.fill');
+      if (fills[0]) fills[0].style.width = Math.round(p.pos / CHEST_POS * 100) + '%';
+      if (fills[1]) fills[1].style.width = Math.round(loser.pos / CHEST_POS * 100) + '%';
+    });
+  });
+}
+
+/* Neutralizza un ostacolo con il bonus giusto (consuma il bonus). */
+async function neutralize(p, idx, kind) {
+  if (kind === 'fire') {
+    p.hasExt = false; p.stats.fires++; updateHUD();
+    showMsg('Fuoco spento! ' + p.cat.name + ' è un pompiere!', 1500, false, true);
+    await extinguishFx(idx);
+  } else {
+    p.hasShovel = false; p.stats.pigs++; updateHUD();
+    showMsg('Maiali scacciati! ' + p.cat.name + ' è un mito!', 1500, false, true);
+    await shooPigsFx(idx);
+  }
+}
+
+/* Attraversato un ostacolo senza il bonus: rimbalza indietro fino alla casella del bonus e lo raccoglie. */
+async function bounceBack(p, idx, kind) {
+  const bonusTile = kind === 'fire' ? FIRE_BONUS[idx] : PIG_BONUS[idx];
+  const s = tilePos(idx);
+  if (kind === 'fire') {
+    smokeBurst(s.x, s.y - 52, 10); flash('rgba(255,120,40,0.4)', 0.4); sfx.sizzle();
+    showMsg('Ti sei scottato la coda! Torna a prendere l\'estintore.', 1700, false, true);
+  } else {
+    dustBurst(s.x, s.y - 26, 10); flash('rgba(255,120,40,0.3)', 0.3); sfx.shoo();
+    showMsg('I maiali ti spingono indietro! Torna a prendere la paletta.', 1700, false, true);
+  }
+  await wait(450);
+  while (p.pos > bonusTile) {
+    const nx = p.pos - 1, b = spot(nx);
+    await hopTo(p, p.tx, p.ty, b.x, b.y, 120, 26);
+    p.pos = nx;
+  }
+  const got = collectAt(p, bonusTile);
+  if (!got) {
+    showMsg(kind === 'fire' ? 'L\'estintore non c\'è: aspetta che ricompaia!' : 'La paletta non c\'è: aspetta che ricompaia!', 1500, false, true);
+  }
 }
 
 async function onRoll() {
   if (mode !== 'idle' || !players[current]) return;
   mode = 'rolling'; updateHUD();
   const p = players[current];
-  const value = forcedDie || (1 + Math.floor(Math.random() * 6));
+  const value = forcedDie || rollDie();
+  rollHistory.push(value);
+  p.lastRoll = value;
   sfx.roll();
   showMsg(p.cat.name + ' tira il dado...', 900, false, true);
   await rollDice(value);
   showMsg(p.cat.name + ' fa ' + value + '!', 750, false, true);
   mode = 'moving'; updateHUD();
   const target = Math.min(p.pos + value, CHEST_POS);
+  let bounced = false;
   while (p.pos < target) {
-    const from = p.pos, to = p.pos + 1;
-    const a = spot(from), b = spot(to);
+    const to = p.pos + 1;
+    const b = spot(to);
     await hopTo(p, p.tx, p.ty, b.x, b.y, 175, 36);
     p.pos = to;
     collectAt(p, to);
-    if (to >= CHEST_POS) break;
+    if (to >= target) break;
+    // caselle attraversate (non quella d'arrivo): l'ostacolo si affronta subito
+    const k = TILE_KINDS[to];
+    if (k === 'fire' && !fires[to].out) {
+      if (p.hasExt) await neutralize(p, to, 'fire');
+      else { await bounceBack(p, to, 'fire'); bounced = true; break; }
+    } else if (k === 'pigs' && !pigs[to].out) {
+      if (p.hasShovel) await neutralize(p, to, 'pigs');
+      else { await bounceBack(p, to, 'pigs'); bounced = true; break; }
+    }
   }
+  if (bounced) { endTurn(); return; }
   if (p.pos >= CHEST_POS) {
     if (p.hasKey) { await winGame(p); return; }
     const keyIt = itemAt[KEY_TILE];
@@ -1212,24 +1404,19 @@ async function onRoll() {
     }
     endTurn(); return;
   }
+  // casella d'arrivo
   const kind = TILE_KINDS[p.pos];
   if (kind === 'fire' && !fires[p.pos].out) {
-    if (p.hasExt) {
-      p.hasExt = false; updateHUD();
-      showMsg('Fuoco spento! ' + p.cat.name + ' è un pompiere!', 1500, false, true);
-      await extinguishFx(p.pos);
-    } else {
+    if (p.hasExt) await neutralize(p, p.pos, 'fire');
+    else {
       showMsg('Ahi! Il fuoco! ' + p.cat.name + ' ricomincia da zero.', 1700, false, true);
       sfx.fail(); flash('rgba(255,120,40,0.5)', 0.5);
       await wait(350);
       await resetPlayer(p);
     }
   } else if (kind === 'pigs' && !pigs[p.pos].out) {
-    if (p.hasShovel) {
-      p.hasShovel = false; updateHUD();
-      showMsg('Maiali scacciati! ' + p.cat.name + ' è un mito!', 1500, false, true);
-      await shooPigsFx(p.pos);
-    } else {
+    if (p.hasShovel) await neutralize(p, p.pos, 'pigs');
+    else {
       showMsg('Ops! I maiali! ' + p.cat.name + ' ricomincia da zero.', 1700, false, true);
       sfx.fail(); flash('rgba(255,120,40,0.5)', 0.5);
       await wait(350);
@@ -1409,9 +1596,14 @@ function init() {
   $('rulesLink').addEventListener('click', function () { $('rules').classList.remove('hidden'); });
   $('rulesClose').addEventListener('click', function () { $('rules').classList.add('hidden'); });
   $('rules').addEventListener('click', function (e) { if (e.target === $('rules')) $('rules').classList.add('hidden'); });
-  $('soundBtn').addEventListener('click', function () { $('soundBtn').innerHTML = sfx.toggle() ? '&#128263;' : '&#128266;'; });
+  $('soundBtn').addEventListener('click', function () {
+    const m = sfx.toggle();
+    $('soundBtn').innerHTML = m ? '&#128263;' : '&#128266;';
+    if (!m && !$('winScreen').classList.contains('hidden')) sfx.applause();
+  });
   $('againBtn').addEventListener('click', function () { startGame(); });
   $('changeBtn').addEventListener('click', function () {
+    sfx.stopApplause();
     picks = [null, null]; chooser = 0; players = []; mode = 'select'; over = false;
     makeBoard(); refreshCards();
     $('winScreen').classList.add('hidden'); $('hud').classList.add('hidden'); $('startScreen').classList.remove('hidden');
@@ -1432,11 +1624,14 @@ window.__gatti = {
   state: function () {
     return { mode: mode, current: current, turns: turns, over: over, chooser: chooser, picks: picks.slice(),
       chestOpen: chestOpenT,
-      players: players.map(function (p) { return { name: p.cat.name, pos: p.pos, ext: p.hasExt, shovel: p.hasShovel, key: p.hasKey }; }),
+      applause: sfx.isApplauseOn(),
+      rollHistory: rollHistory.slice(),
+      players: players.map(function (p) { return { name: p.cat.name, pos: p.pos, ext: p.hasExt, shovel: p.hasShovel, key: p.hasKey, lastRoll: p.lastRoll, stats: p.stats }; }),
       items: items.map(function (it) { return { tile: it.tile, kind: it.kind, available: it.available, respawnAt: it.respawnAt }; }),
       fires: JSON.parse(JSON.stringify(fires)), pigs: JSON.parse(JSON.stringify(pigs)) };
   },
-  forceDie: function (v) { forcedDie = v; }
+  forceDie: function (v) { forcedDie = v; },
+  rollDie: rollDie
 };
 
 init();
