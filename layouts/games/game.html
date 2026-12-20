@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{- $playURL := "games/gattini-e-forziere/play.html" | relURL -}}
+<div class="post-layout">
+  <article class="post game">
+    <header class="post__header">
+      <div class="post__tag">Game</div>
+      <h1 class="post__title">{{ .Title }}</h1>
+    </header>
+    <div class="game__stage">
+      <iframe class="game__frame" src="{{ $playURL }}" title="{{ .Title }}" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <div class="game__actions">
+      <a class="btn btn--primary" href="{{ $playURL }}" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a>
+      <p class="game__hint">On a phone, rotate the device or open the game full screen.</p>
+    </div>
+    <div class="post__body game__body">
+      {{ .Content }}
+    </div>
+  </article>
+</div>
+{{ end }}
